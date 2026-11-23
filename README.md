@@ -4,6 +4,8 @@
 
 A local AI chat for Deadlock patch notes: ask about changes, dates and hero history, with source references and tool traces.
 
+![ReleaseDeadlock web chat showing a patch-note question and a sourced answer](docs/web-preview.png)
+
 **Stack:** Python 3.11+ · FastAPI · Pydantic · LangGraph · Ollama (`qwen3.5:4b`) · Sentence Transformers (`all-MiniLM-L6-v2`) · LangChain text splitters · PostgreSQL + pgvector · SQLAlchemy · Alembic · HTML/CSS/JavaScript · Docker Compose · GitHub Actions.
 
 ## How it works
