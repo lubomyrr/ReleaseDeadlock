@@ -1,3 +1,23 @@
+# Sync heroes and items as Markdown
+
+Run from the repository root:
+
+```powershell
+python -m pip install -r scripts/requirements-patch.txt
+python scripts/sync_wiki.py
+```
+
+The script discovers article links in the [Heroes](https://deadlock.wiki/Heroes) and
+[Items](https://deadlock.wiki/Items) catalogs and saves one Markdown file per
+article to `data/heroes/` or `data/items/`. The catalogs are checked on every run.
+The output reports `cached` when the Wiki returns HTTP 304 and `unchanged` when
+the resulting Markdown matches the existing file. In both cases the file's
+modification time is preserved. HTTP cache validators are kept in the local
+`data/.wiki-sync-cache.json` file. A failed fetch keeps the previous Markdown.
+Edit `scripts/.ignore` to exclude Wiki sections from the export. List one heading
+per line. Matching is case-insensitive and removes the heading and its subsections.
+When the list changes, the next sync fetches fresh HTML to apply the new rules.
+
 # Download patch notes as Markdown
 
 Run from the project root with Python 3.10+:
