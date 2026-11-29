@@ -14,6 +14,9 @@ __pycache__/
 .coverage
 .coverage.*
 htmlcov/
+data/.wiki-sync-cache.json
+/data/heroes/*.md
+/data/items/*.md
 
 *.log
 .DS_Store
